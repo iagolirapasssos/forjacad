@@ -36,7 +36,7 @@ jobs:
           sudo docker image prune --all --force || true
           sudo swapoff -a || true
           sudo rm -f /mnt/swapfile /swapfile || true
-          sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          sudo fallocate -l 16G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           free -h; df -h /
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
@@ -56,9 +56,15 @@ jobs:
       - name: Build the web app
         working-directory: apps/solidcraft-web
         env:
-          # Fewer parallel rustc jobs at the end keep the memory peak below the runner's limit.
-          CARGO_BUILD_JOBS: "3"
-        run: trunk build --release --public-url ./
+          # Fewer parallel rustc jobs keep the memory peak below the runner's limit.
+          CARGO_BUILD_JOBS: "2"
+          # No LTO for the web build: the thin-LTO link of the ~300 MB wasm used so much memory
+          # that the runner stopped answering ("lost communication with the server"). wasm-opt
+          # still shrinks the result, so the shipped file grows only a little.
+          CARGO_PROFILE_WEB_RELEASE_LTO: "off"
+          CARGO_PROFILE_WEB_RELEASE_CODEGEN_UNITS: "16"
+        # nice keeps the runner's own agent responsive while rustc uses every core.
+        run: nice -n 15 trunk build --release --public-url ./
       - name: Assemble the site
         run: |
           mkdir -p site
