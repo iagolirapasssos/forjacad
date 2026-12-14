@@ -37,6 +37,8 @@ jobs:
           sudo rm -f /mnt/swapfile /swapfile || true
           sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           free -h; df -h /
+      # First, so a repository whose Pages is not set up stops here and not after the long build.
+      - uses: actions/configure-pages@v5
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
         with:
@@ -64,7 +66,6 @@ jobs:
           cp -r dist/web/. site/
           touch site/.nojekyll
           du -sh site; ls -la site
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
