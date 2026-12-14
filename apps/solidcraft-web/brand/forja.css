@@ -1,0 +1,19 @@
+/* ForjaCAD: the loading screen's progress and the start-up guard's messages (forja-init.js). */
+#solidcraft_loading img { width: min(40vmin, 240px); }
+#solidcraft_loading .forja-status { margin: 18px 16px 8px; text-align: center; max-width: 34em; }
+#solidcraft_loading .forja-bar { width: min(60vw, 320px); height: 6px; border-radius: 3px; background: #cfd5de; overflow: hidden; }
+#solidcraft_loading .forja-bar > div { height: 100%; width: 0; background: #ff7a1a; transition: width 150ms linear; }
+#forja_panel { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 24, 32, 0.55); font: 15px/1.5 system-ui, sans-serif; padding: 16px; }
+#forja_panel .forja-card { background: #fff; color: #1f2937; border-radius: 12px; max-width: 520px; width: 100%;
+  padding: 22px 24px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); }
+#forja_panel h2 { margin: 0 0 10px; font-size: 19px; }
+#forja_panel p { margin: 0 0 12px; }
+#forja_panel pre { white-space: pre-wrap; max-height: 180px; overflow: auto; font-size: 12px; background: #f3f4f6; padding: 8px; border-radius: 6px; }
+#forja_panel button { margin-top: 6px; padding: 9px 18px; border: 0; border-radius: 8px; background: #ff7a1a; color: #fff;
+  font: 600 15px system-ui, sans-serif; cursor: pointer; }
+#forja_panel button:focus-visible { outline: 3px solid #1f2937; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  #forja_panel .forja-card { background: #1f2937; color: #f3f4f6; }
+  #forja_panel pre { background: #111827; }
+}

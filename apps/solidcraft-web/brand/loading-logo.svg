@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 520" width="412" height="520" role="img" aria-labelledby="t">
+  <title id="t">ForjaCAD</title>
+  <style>
+    .p { animation: strike 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .p2 { animation-delay: .2s } .p3 { animation-delay: .4s } .p4 { animation-delay: .6s }
+    @keyframes strike { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+    @media (prefers-reduced-motion: reduce) { .p { animation: none } }
+  </style>
+  <g transform="translate(26 0)">
+    <polygon class="p" points="40,60 140,20 140,330 40,370" fill="#ffb547"/>
+    <polygon class="p p2" points="140,20 350,20 310,110 140,110" fill="#ff7a1a"/>
+    <polygon class="p p3" points="140,170 290,170 255,250 140,250" fill="#d9480f"/>
+    <polygon class="p p4" points="5,380 175,340 175,406 5,406" fill="#d9480f"/>
+  </g>
+  <text x="206" y="490" text-anchor="middle" font-family="system-ui, sans-serif" font-size="56" font-weight="700" fill="#374151">ForjaCAD</text>
+</svg>

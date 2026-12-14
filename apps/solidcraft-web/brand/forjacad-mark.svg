@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 412" width="512" height="512">
+  <title>ForjaCAD</title>
+  <rect width="412" height="412" rx="84" fill="#1f2937"/>
+  <g transform="translate(46 40) scale(0.8)">
+    <polygon points="40,60 140,20 140,330 40,370" fill="#ffb547"/>
+    <polygon points="140,20 350,20 310,110 140,110" fill="#ff7a1a"/>
+    <polygon points="140,170 290,170 255,250 140,250" fill="#d9480f"/>
+    <polygon points="5,380 175,340 175,406 5,406" fill="#d9480f"/>
+  </g>
+</svg>
