@@ -1,5 +1,6 @@
 # ForjaCAD: builds the web app (apps/solidcraft-web) and publishes it on GitHub Pages.
-# Needs Settings → Pages → Source = "GitHub Actions". The release build of the web app is large
+# Needs Settings → Pages → Source = "GitHub Actions" for the deploy job. The build job runs without
+# it, so once Pages is turned on, "Re-run failed jobs" publishes the build already made. The release build of the web app is large
 # (a ~200 MB wasm): on GitHub's standard runner it takes about one to two hours the first time
 # and much less once the Cargo cache is warm.
 name: Pages
@@ -37,8 +38,6 @@ jobs:
           sudo rm -f /mnt/swapfile /swapfile || true
           sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           free -h; df -h /
-      # First, so a repository whose Pages is not set up stops here and not after the long build.
-      - uses: actions/configure-pages@v5
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
         with:
