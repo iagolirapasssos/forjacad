@@ -400,6 +400,7 @@ fn label_icon(app: &SolveApp, id: &str) -> (String, String) {
         "undo" => ("ui.undo", "undo"),
         "redo" => ("ui.redo", "redo"),
         "assistant" => ("ui.assistant", "assistant"),
+        "support" => ("links.support_button", "heart"),
         "donate" => ("links.kofi_button", "kofi"),
         "discord" => ("links.discord_button", "discord"),
         "report" => ("ui.report_a_bug", "bug_report"),
@@ -423,7 +424,7 @@ fn control<'a>(app: &'a SolveApp, id: &'a str, version: &'a str) -> Control<'a> 
         "report" => Control::Report { label: tr!(app, "ui.report_a_bug"), labelled: true },
         "version" => Control::Version(version),
         "assistant" => Control::Assistant { state: crate::toolbar::assistant_state(app), open: app.agent_chat.open },
-        "donate" | "discord" => {
+        "support" | "donate" | "discord" => {
             if let Some(link) = crate::links::by_id(if id == "donate" { "kofi" } else { id }) {
                 Control::Pill {
                     data: app_bar::Pill {
@@ -664,7 +665,7 @@ fn body(app: &mut SolveApp, ui: &mut egui::Ui, width: f32, version: &str) {
     let gap = t.space_24 + t.space_2;
     let sections = [
         ("app_bar.commands", &["documents", "home", "save", "undo", "redo", "assistant", "settings", "help"][..]),
-        ("app_bar.links", &["report", "donate", "discord", "version"][..]),
+        ("app_bar.links", &["report", "support", "donate", "discord", "version"][..]),
         ("app_bar.layout", &["separator", "space"][..]),
     ];
     let quick: Vec<_> =

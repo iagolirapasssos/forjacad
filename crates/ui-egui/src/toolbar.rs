@@ -481,6 +481,7 @@ pub fn app_bar(app: &mut SolveApp, ui: &mut egui::Ui) {
         }
     });
     file_menu(app, ui.ctx());
+    crate::forja_ai::window(app, ui.ctx());
     crate::plugin_menu::menu(app, &ui.ctx().clone());
     let help_x = ui.ctx().data(|d| d.get_temp::<f32>(egui::Id::unique("sc_help_anchor")).unwrap_or(300.0));
     crate::help::show(app, &ui.ctx().clone(), pos2(help_x - 14.0, APP_BAR_HEIGHT));
@@ -789,6 +790,8 @@ pub(crate) fn file_rows(app: &SolveApp) -> Vec<crate::ui_kit::Item> {
     rows.push(row("new_assembly", tr!(app, "ui.new_assembly"), "", "new", FileAction::NewAssembly.enabled(app)));
     rows.push(row("new_drawing_file", &format!("{}…", tr!(app, "ui.new_drawing_file")), "", "new", FileAction::NewDrawingFile.enabled(app)));
     rows.push(row("open", &format!("{}…", tr!(app, "ui.open")), &open_key, "open", true));
+    // ForjaCAD: describe a part, copy a prompt for any AI, paste its JSON back.
+    rows.push(row("forja_ai", crate::forja_ai::menu_label(), "", "assistant", true));
     let mut recent: Vec<Item> = app
         .home
         .recent
@@ -993,6 +996,7 @@ pub(crate) fn run_file_row(app: &mut SolveApp, id: &str) {
         "new_assembly" => FileAction::NewAssembly.run(app),
         "new_drawing_file" => FileAction::NewDrawingFile.run(app),
         "open" => FileAction::Open.run(app),
+        "forja_ai" => crate::forja_ai::request_open(),
         "clear_recent" => FileAction::ClearRecent.run(app),
         "file.insert_step" => FileAction::Command("file.insert_step").run(app),
         "file.insert_mesh" => FileAction::Command("file.insert_mesh").run(app),

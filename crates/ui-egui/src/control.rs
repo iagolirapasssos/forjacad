@@ -664,6 +664,16 @@ fn batch_steps(app: &mut SolveApp, q: &params::Batch, defer: bool) -> Outcome {
     ))
 }
 
+/// Runs `{commands: [...]}` as `engine.script` does (ForjaCAD's Create with AI window): the
+/// first failure stops it, and the steps before it stay. Errors come back as text.
+pub(crate) fn run_script(app: &mut SolveApp, p: &Value) -> Result<Value, String> {
+    match script(app, p) {
+        Outcome::Done(reply) if reply.get("ok").and_then(Value::as_bool) == Some(true) => Ok(reply),
+        Outcome::Done(reply) => Err(reply.get("error").and_then(Value::as_str).unwrap_or("the script failed").to_string()),
+        _ => Ok(Value::Null),
+    }
+}
+
 /// `engine.script {commands}` (or the bare array): each step runs as `engine.execute` runs it, so
 /// the window follows it as it follows a batch step (#12629). The first failure stops the script,
 /// and the steps before it stay. Its words are the engine script's, or the panel error when a step

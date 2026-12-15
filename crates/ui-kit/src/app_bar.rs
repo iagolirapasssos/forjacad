@@ -458,6 +458,8 @@ pub mod brand {
     use egui::Color32;
     pub const KOFI: Color32 = Color32::from_rgb(0xFF, 0x5E, 0x5B);
     pub const DISCORD: Color32 = Color32::from_rgb(0x58, 0x65, 0xF2);
+    /// ForjaCAD's own support button: the forge orange, stronger than the other pills.
+    pub const SUPPORT: Color32 = Color32::from_rgb(0xEA, 0x58, 0x0C);
 }
 /// The pills' height, and the least width at which the bar gives the first pill its label.
 /// The × inside a pill.

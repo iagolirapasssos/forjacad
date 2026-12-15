@@ -10,6 +10,8 @@
 use crate::SolveApp;
 use crate::prefs::Prefs;
 
+/// ForjaCAD's own support page (Stripe), shown before the original creators' Ko-fi.
+pub const SUPPORT_URL: &str = "https://buy.stripe.com/14A8wO2Efb9teHd2JK04802";
 pub const KOFI_URL: &str = "https://ko-fi.com/bherbruck";
 pub const DISCORD_URL: &str = "https://discord.gg/FtU4NQNVDH";
 
@@ -41,6 +43,24 @@ pub struct Link {
 }
 
 pub const LINKS: &[Link] = &[
+    Link {
+        id: "support",
+        url: SUPPORT_URL,
+        icon: "heart",
+        menu: "links.support_menu",
+        button: "links.support_button",
+        label: "links.support_label",
+        tip: "links.support_tip",
+        hide_tip: "links.support_hide",
+        name: "links.support_name",
+        hide_name: "links.support_hide_name",
+        named: true,
+        fill: solidcraft_ui_kit::app_bar::brand::SUPPORT,
+        // Always offered; the pill's × only takes it off the bar's saved layout.
+        shown: |_| true,
+        hide: |_| {},
+        pref: "show_support_button",
+    },
     Link {
         id: "kofi",
         url: KOFI_URL,
@@ -123,7 +143,7 @@ mod tests {
         crate::i18n::install();
         let ctx = egui::Context::default();
         let urls: Vec<_> = LINKS.iter().map(|l| l.url).collect();
-        assert_eq!(urls, ["https://ko-fi.com/bherbruck", "https://discord.gg/FtU4NQNVDH"]);
+        assert_eq!(urls, [SUPPORT_URL, "https://ko-fi.com/bherbruck", "https://discord.gg/FtU4NQNVDH"]);
         for link in LINKS {
             ctx.begin_pass(egui::RawInput::default());
             assert!(run(&ctx, link.id), "{}", link.id);
@@ -156,12 +176,13 @@ mod tests {
     #[test]
     fn both_buttons_are_on_by_default_and_the_switches_hide_only_their_own() {
         let mut app = SolveApp::new(Default::default(), Default::default());
-        assert_eq!(title_bar(&app).map(|l| l.id).collect::<Vec<_>>(), ["kofi", "discord"]);
-        (LINKS[0].hide)(&mut app.preferences);
-        assert_eq!(title_bar(&app).map(|l| l.id).collect::<Vec<_>>(), ["discord"]);
+        assert_eq!(title_bar(&app).map(|l| l.id).collect::<Vec<_>>(), ["support", "kofi", "discord"]);
         (LINKS[1].hide)(&mut app.preferences);
-        assert_eq!(title_bar(&app).count(), 0);
+        assert_eq!(title_bar(&app).map(|l| l.id).collect::<Vec<_>>(), ["support", "discord"]);
+        (LINKS[2].hide)(&mut app.preferences);
+        // ForjaCAD's own support pill has no switch: only the bar's layout takes it off.
+        assert_eq!(title_bar(&app).map(|l| l.id).collect::<Vec<_>>(), ["support"]);
         // The links themselves stay: the Help menu, About and the start page list all of LINKS.
-        assert_eq!(LINKS.len(), 2);
+        assert_eq!(LINKS.len(), 3);
     }
 }

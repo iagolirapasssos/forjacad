@@ -21,6 +21,7 @@ pub enum ItemId {
     Assistant,
     /// Reserved transient identity; Update is locked and has no default placement.
     Update,
+    Support,
     Donate,
     Discord,
     Report,
@@ -44,6 +45,7 @@ impl ItemId {
             "search" => Self::Search,
             "assistant" => Self::Assistant,
             "update" => Self::Update,
+            "support" => Self::Support,
             "donate" => Self::Donate,
             "discord" => Self::Discord,
             "report" => Self::Report,
@@ -70,6 +72,7 @@ impl ItemId {
             Self::Search => "search".into(),
             Self::Assistant => "assistant".into(),
             Self::Update => "update".into(),
+            Self::Support => "support".into(),
             Self::Donate => "donate".into(),
             Self::Discord => "discord".into(),
             Self::Report => "report".into(),
@@ -371,7 +374,7 @@ impl Layout {
             }
         }
         items.push(Placement { id: "separator:2".into(), zone: Zone::Start, shown: true });
-        for id in ["donate", "discord", "assistant", "search", "settings", "help", "report", "version"] {
+        for id in ["support", "donate", "discord", "assistant", "search", "settings", "help", "report", "version"] {
             items.push(Placement { id: id.into(), zone: Zone::End, shown: true });
         }
         Self { items }

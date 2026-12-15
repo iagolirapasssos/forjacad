@@ -48,6 +48,13 @@ O foco desta versão é a versão web não travar o navegador.
   padrão do GitHub e publica o resultado. Os workflows do projeto original, que dependiam de
   runners pagos e de segredos dos mantenedores, foram retirados.
 
+- **Criar peça ou montagem com IA.** Em Arquivo › "Criar peça ou montagem com IA…", você descreve
+  o que quer, clica em **Copiar prompt**, cola em qualquer IA (ChatGPT, Gemini, Claude, DeepSeek…) e
+  cola de volta o JSON que ela devolver. O ForjaCAD executa os comandos e monta o modelo; se um passo
+  falhar, mostra o erro para você pedir a correção à IA. Nada é enviado pela rede pelo app.
+- **Botão "Apoie o ForjaCAD".** Na barra do topo, em destaque, ao lado do botão de doação aos
+  criadores originais do SolidCraft.
+
 ## Compilar
 
 Instale Rust (a versão de `rust-toolchain.toml`) e o [trunk](https://trunkrs.dev), e rode:

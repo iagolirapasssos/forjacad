@@ -3174,7 +3174,7 @@ mod app_bar_items {
             ids(Zone::Start),
             ["documents", "home", "separator:1", "file", "save", "undo", "redo", "quick:solid.box", "quick:solid.fillet", "separator:2"]
         );
-        assert_eq!(ids(Zone::End), ["donate", "discord", "assistant", "search", "settings", "help", "report", "version"]);
+        assert_eq!(ids(Zone::End), ["support", "donate", "discord", "assistant", "search", "settings", "help", "report", "version"]);
         assert!(layout.items.iter().all(|p| p.shown));
         for item in &layout.items {
             assert_eq!(ItemId::parse(&item.id).unwrap().id(), item.id);

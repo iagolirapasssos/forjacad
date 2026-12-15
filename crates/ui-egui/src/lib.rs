@@ -195,6 +195,7 @@ mod library_places_tests;
 pub mod link_folders_prompt;
 mod linked_source;
 pub mod links;
+pub mod forja_ai;
 #[cfg(test)]
 mod loft_centerline_dialog_tests;
 pub(crate) mod loft_handles;
